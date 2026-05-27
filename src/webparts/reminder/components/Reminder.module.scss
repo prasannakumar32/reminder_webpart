@@ -1,0 +1,946 @@
+@import 'pkg:@fluentui/react/dist/sass/References.scss';
+
+// Professional Color Palette
+$primary-color: #0066cc;
+$primary-dark: #0052a3;
+$primary-light: #e8f1ff;
+$secondary-color: #50c878;
+$success-color: #28a745;
+$error-color: #dc3545;
+$warning-color: #ffc107;
+$info-color: #17a2b8;
+$neutral-50: #f9fafb;
+$neutral-100: #f3f4f6;
+$neutral-200: #e5e7eb;
+$neutral-300: #d1d5db;
+$neutral-400: #9ca3af;
+$neutral-500: #6b7280;
+$neutral-600: #4b5563;
+$neutral-700: #374151;
+$neutral-800: #1f2937;
+$neutral-900: #111827;
+
+.reminder {
+  padding: 1.5rem 1.25rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  box-sizing: border-box;
+  color: $neutral-900;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 1rem;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 102, 204, 0.15);
+  
+  h2 {
+    font-size: 1.75rem;
+    color: #fff;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  
+  .subtitle {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.navContainer {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  background: #fff;
+  padding: 0.75rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid $neutral-200;
+}
+
+.navTab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $neutral-600;
+  transition: all 0.25s ease;
+  min-width: 100px;
+  text-align: center;
+  position: relative;
+  
+  svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s ease;
+  }
+  
+  &:hover {
+    background: $neutral-100;
+    color: $neutral-900;
+    svg {
+      transform: scale(1.1);
+    }
+  }
+}
+
+.navTabActive {
+  background: $primary-light;
+  color: $primary-color;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+  border: 1px solid $primary-color;
+  
+  svg {
+    color: $primary-color;
+  }
+}
+
+.navBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 0.4rem;
+  background: $error-color;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-left: 0.25rem;
+}
+
+.navIcon {
+  width: 18px;
+  height: 18px;
+  color: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reminderCard {
+  background: #fff;
+  border: 1px solid $neutral-200;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.inputGroup {
+  margin-bottom: 1.25rem;
+}
+
+.inputGroup label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: $neutral-800;
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+}
+
+.input, .textarea, .timeInput, .reminderText, .searchBar {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid $neutral-300;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  background: #fff;
+  color: $neutral-900;
+  
+  &::placeholder {
+    color: $neutral-400;
+    font-weight: 500;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    background: $primary-light;
+    box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
+  }
+  
+  &:hover {
+    border-color: $neutral-400;
+  }
+}
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.inputIconWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  
+  svg {
+    position: absolute;
+    left: 1rem;
+    width: 18px;
+    height: 18px;
+    color: $neutral-500;
+    pointer-events: none;
+  }
+}
+
+.hasIcon {
+  padding-left: 2.75rem;
+}
+
+.inputGroupRow {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.addBtnBottom {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(0, 102, 204, 0.25);
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 102, 204, 0.35);
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.inputError {
+  border-color: $error-color !important;
+  background: #fff5f5 !important;
+  
+  &:focus {
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1) !important;
+  }
+}
+
+.validationErrors {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.errorItem {
+  color: $error-color;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: #fff5f5;
+  border-left: 4px solid $error-color;
+  border-radius: 6px;
+  font-weight: 500;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  
+  .errorIcon {
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+}
+
+.alert {
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-left: 4px solid;
+}
+
+.alertSuccess {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  color: $success-color;
+  border-left-color: $success-color;
+  border: 1px solid #bbf7d0;
+  border-left-width: 4px;
+  
+  svg {
+    color: $success-color;
+  }
+}
+
+.alertError {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  color: $error-color;
+  border-left-color: $error-color;
+  border: 1px solid #fca5a5;
+  border-left-width: 4px;
+  
+  svg {
+    color: $error-color;
+  }
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid $neutral-200;
+  gap: 1rem;
+  flex-wrap: wrap;
+  
+  h3 {
+    font-size: 1.5rem;
+    color: $neutral-900;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+}
+
+.listActions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.clearLogBtn {
+  padding: 0.65rem 1.25rem;
+  background: transparent;
+  color: $error-color;
+  border: 1.5px solid $error-color;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  
+  &:hover {
+    background: $error-color;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+  }
+}
+
+.emailSuggest {
+  margin-top: 0.75rem;
+}
+
+.searchBar {
+  padding: 0.75rem 1.25rem;
+  border: 1.5px solid $neutral-300;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  min-width: 250px;
+  background: #fff;
+  transition: all 0.2s ease;
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    background: $primary-light;
+    box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
+  }
+}
+
+.historyList {
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.historyList::-webkit-scrollbar {
+  width: 8px;
+}
+
+.historyList::-webkit-scrollbar-track {
+  background: $neutral-100;
+  border-radius: 4px;
+}
+
+.historyList::-webkit-scrollbar-thumb {
+  background: $neutral-300;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.historyList::-webkit-scrollbar-thumb:hover {
+  background: $neutral-400;
+}
+
+.historyCard {
+  background: #fff;
+  border: 1.5px solid $neutral-200;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    border-color: $primary-color;
+    box-shadow: 0 8px 24px rgba(0, 102, 204, 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+.cardRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.activeControls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.cardLeft {
+  flex: 1;
+  min-width: 200px;
+}
+
+.emailTitle {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: $neutral-900;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.emailRecipient {
+  font-size: 0.9rem;
+  color: $neutral-600;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.bodySnippet {
+  background: linear-gradient(135deg, $neutral-50 0%, $neutral-100 100%);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: $neutral-700;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-left: 4px solid $primary-color;
+  line-height: 1.5;
+}
+
+.metaRow {
+  font-size: 0.85rem;
+  color: $neutral-600;
+  padding-top: 1rem;
+  border-top: 1px solid $neutral-200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  border: 1px solid;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+
+.badgeSent {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  color: $success-color;
+  border-color: #86efac;
+}
+
+.badgePending {
+  background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+  color: #d97706;
+  border-color: #fde047;
+  
+  .dot {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+.badgeError {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  color: $error-color;
+  border-color: #fca5a5;
+}
+
+.deleteBtn, .triggerNowBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.6rem;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $neutral-600;
+  
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.deleteBtn {
+  &:hover {
+    color: $error-color;
+    background: #fff5f5;
+    transform: scale(1.15);
+  }
+}
+
+.triggerNowBtn {
+  &:hover {
+    color: $primary-color;
+    background: $primary-light;
+    transform: scale(1.15);
+  }
+}
+
+.emptyState {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: $neutral-400;
+  
+  .emptyIcon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1.5rem;
+    color: $neutral-300;
+    opacity: 0.5;
+  }
+  
+  span {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: $neutral-600;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    color: $neutral-400;
+    font-size: 0.9rem;
+  }
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.modalCard {
+  background: #fff;
+  padding: 2.5rem;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid $neutral-200;
+}
+
+.largePulseIcon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  color: $primary-color;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.modalHeader {
+  margin-bottom: 1.5rem;
+  
+  h3 {
+    font-size: 1.5rem;
+    color: $neutral-900;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+  }
+  
+  p {
+    color: $neutral-600;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+}
+
+.modalBodyText {
+  background: $neutral-50;
+  padding: 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  line-height: 1.6;
+  color: $neutral-700;
+  
+  strong {
+    color: $neutral-900;
+  }
+}
+
+.modalCloseBtn {
+  padding: 0.85rem 2.5rem;
+  background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(0, 102, 204, 0.25);
+  letter-spacing: 0.3px;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 102, 204, 0.35);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.clockDisplay {
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.liveClock {
+  font-size: 2.5rem;
+  font-weight: 700;
+  padding: 1.25rem 2.5rem;
+  border: 2px solid $neutral-300;
+  border-radius: 12px;
+  display: inline-block;
+  color: $neutral-900;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    border-color: $primary-color;
+    box-shadow: 0 8px 24px rgba(0, 102, 204, 0.15);
+  }
+  
+  &.fastMode {
+    background: #fff3cd;
+    border-color: #ffc107;
+    color: #856404;
+    animation: pulse 0.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+.required {
+  color: $error-color;
+  font-weight: 700;
+}
+
+.suggestBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  background: $primary-light;
+  color: $primary-color;
+  border: 1.5px solid $primary-color;
+  cursor: pointer;
+  margin-top: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  letter-spacing: 0.2px;
+  
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 102, 204, 0.2);
+    background: $primary-color;
+    color: #fff;
+  }
+}
+
+.recipientIcon {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+
+.trashIcon, .playIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+}
+
+.wizardBody {
+  width: 100%;
+}
+
+.description {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0;
+  }
+  to { 
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 1;
+  }
+  50% { 
+    opacity: 0.5;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .reminder {
+    padding: 1rem 0.75rem;
+  }
+  
+  .container {
+    max-width: 100%;
+    gap: 1rem;
+  }
+  
+  .reminderCard {
+    padding: 1.5rem;
+  }
+  
+  .navContainer {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  
+  .navTab {
+    min-width: auto;
+    padding: 0.55rem 1rem;
+    font-size: 0.85rem;
+  }
+  
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    
+    h3 {
+      font-size: 1.25rem;
+    }
+  }
+  
+  .listActions {
+    width: 100%;
+    flex-direction: column;
+  }
+  
+  .searchBar {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .cardRow {
+    flex-direction: column;
+  }
+  
+  .activeControls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  .modalCard {
+    margin: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .reminder {
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .container {
+    gap: 0.75rem;
+  }
+  
+  .reminderCard {
+    padding: 1.25rem 1rem;
+  }
+  
+  .welcome {
+    padding: 1.5rem 1rem;
+    
+    h2 {
+      font-size: 1.5rem;
+    }
+  }
+  
+  .navTab {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    min-width: auto;
+  }
+  
+  .input, .textarea, .timeInput, .reminderText, .searchBar {
+    font-size: 16px; // Prevents zoom on iOS
+    padding: 0.7rem 0.9rem;
+  }
+  
+  .inputGroupRow {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .liveClock {
+    font-size: 1.75rem;
+    padding: 0.9rem 1.5rem;
+  }
+}

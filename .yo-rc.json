@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.22.2",
+    "sdksVersions": {},
+    "version": "1.23.0",
+    "libraryName": "reminder",
+    "libraryId": "0bf83db0-3885-480b-b29b-f0893f319348",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "reminder",
+    "solutionShortDescription": "reminder description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}
