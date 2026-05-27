@@ -1061,10 +1061,112 @@ export default class Reminder extends React.Component {
       )
     );
 
+    const navBar = React.createElement('div', { className: styles.navContainer, key: 'navBar' },
+      React.createElement('button', {
+        className: `${styles.navTab} ${activePage === 'create' ? styles.navTabActive : ''}`,
+        onClick: () => this.setState({ activePage: 'create', status: 'idle', errorMessage: '' })
+      }, composeIcon, ' Create Reminder'),
+      React.createElement('button', {
+        className: `${styles.navTab} ${activePage === 'current' ? styles.navTabActive : ''}`,
+        onClick: () => this.setState({ activePage: 'current' })
+      }, bellIcon, ' Active Alarms',
+        activeRemindersCount > 0 ? React.createElement('span', { className: styles.navBadge }, activeRemindersCount) : null
+      ),
+      React.createElement('button', {
+        className: `${styles.navTab} ${activePage === 'history' ? styles.navTabActive : ''}`,
+        onClick: () => this.setState({ activePage: 'history' })
+      }, historyIcon, ' History')
+    );
+
+    const renderHistoryItem = (item, isPending) => {
+      return React.createElement('div', { className: styles.historyCard, key: item.id },
+        React.createElement('div', { className: styles.cardRow },
+          React.createElement('div', { className: styles.cardLeft },
+            React.createElement('div', { className: styles.emailTitle }, item.subject),
+            React.createElement('div', { className: styles.emailRecipient }, userIcon, item.to.join(', '))
+          ),
+          React.createElement('div', { className: styles.activeControls },
+            isPending ? React.createElement('span', { className: `${styles.badge} ${styles.badgePending}` },
+              React.createElement('span', { className: styles.dot }),
+              this.getCountdownText(item.scheduledTime)
+            ) : React.createElement('span', { className: `${styles.badge} ${item.status === 'Sent' ? styles.badgeSent : styles.badgeError}` },
+              item.status === 'Sent' ? successIcon : errorIcon,
+              item.status
+            ),
+            isPending ? React.createElement('button', {
+              className: styles.triggerNowBtn,
+              onClick: () => this.handleTriggerNow(item),
+              title: 'Trigger Alarm Now'
+            }, playIcon) : null,
+            React.createElement('button', {
+              className: styles.deleteBtn,
+              onClick: () => this.handleDeleteRecord(item.id),
+              title: 'Delete Reminder'
+            }, trashIcon)
+          )
+        ),
+        item.body ? React.createElement('div', { className: styles.bodySnippet }, item.body) : null,
+        React.createElement('div', { className: styles.metaRow },
+          React.createElement('span', null, clockIcon, ' Scheduled: ', item.scheduledTime !== 'Immediate' ? new Date(item.scheduledTime).toLocaleString() : 'Immediate'),
+          React.createElement('span', null, 'Last Updated: ', item.timestamp)
+        )
+      );
+    };
+
+    const emptyState = (icon, title, desc) => React.createElement('div', { className: styles.emptyState },
+      React.createElement('div', { className: styles.emptyIcon }, icon),
+      React.createElement('span', null, title),
+      React.createElement('p', null, desc)
+    );
+
+    const currentView = React.createElement('div', { key: 'currentView' },
+      React.createElement('div', { className: styles.pageHeader },
+        React.createElement('h3', null, 'Active Alarms (', pendingAlarms.length, ')')
+      ),
+      pendingAlarms.length > 0 
+        ? React.createElement('div', { className: styles.historyList }, pendingAlarms.map(item => renderHistoryItem(item, true)))
+        : emptyState(largeAlarmIcon, 'No Active Alarms', 'You have no pending alarms scheduled. Create one to get started!')
+    );
+
+    const historyItems = filteredHistory.filter(item => item.status !== 'Pending');
+
+    const historyView = React.createElement('div', { key: 'historyView' },
+      React.createElement('div', { className: styles.pageHeader },
+        React.createElement('h3', null, 'Reminder History (', historyItems.length, ')'),
+        React.createElement('div', { className: styles.listActions },
+          React.createElement('input', {
+            type: 'text',
+            placeholder: 'Search history...',
+            className: styles.searchBar,
+            value: searchQuery,
+            onChange: (e) => this.setState({ searchQuery: e.target.value })
+          }),
+          React.createElement('button', {
+            className: styles.clearLogBtn,
+            onClick: this.handleClearLogs,
+            disabled: historyItems.length === 0
+          }, trashIcon, ' Clear Logs')
+        )
+      ),
+      historyItems.length > 0
+        ? React.createElement('div', { className: styles.historyList }, historyItems.map(item => renderHistoryItem(item, false)))
+        : emptyState(historyIcon, 'No History Found', 'No completed or failed reminders available.')
+    );
+
+    let activeContent;
+    if (activePage === 'create') {
+      activeContent = createView;
+    } else if (activePage === 'current') {
+      activeContent = currentView;
+    } else {
+      activeContent = historyView;
+    }
+
     const mainContainer = React.createElement('div', { className: styles.container, key: 'container' },
       welcomeHeader,
       clockDisplay,
-      createView,
+      navBar,
+      activeContent,
       alarmModalOverlay
     );
 
